@@ -1,8 +1,9 @@
 #!/usr/bin/python
 from string import Template
 import sys
+from generator_utils import *
 
-## This script generates the 22 functions needed to create sqlToRdd's
+## This script generates RDDtable.scala
 
 p = sys.stdout
 
@@ -43,7 +44,7 @@ prefix = """
 
 package shark.api
 
-// *** This file is auto-generated from rddtable_generator.py ***
+// *** This file is auto-generated from RDDTable_generator.py ***
 
 import org.apache.spark.rdd.RDD
 
