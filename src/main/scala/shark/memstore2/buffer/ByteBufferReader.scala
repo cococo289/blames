@@ -17,14 +17,30 @@
 
 package shark.memstore2.buffer
 
+import java.nio.ByteBuffer
+
 
 trait ByteBufferReader {
   def getByte(): Byte
+  def getBytes(dst: Array[Byte], length: Int)
   def getShort(): Short
   def getInt(): Int
   def getLong(): Long
   def getFloat(): Float
   def getDouble(): Double
-  //def getBytes()
+  def position(newPosition: Int)
 }
 
+
+object ByteBufferReader {
+
+  def createUnsafeReader(buf: ByteBuffer): ByteBufferReader = {
+    if (buf.hasArray()) {
+      Console.flush()
+      new UnsafeHeapByteBufferReader(buf)
+    } else {
+      Console.flush()
+      new UnsafeDirectByteBufferReader(buf)
+    }
+  }
+}
