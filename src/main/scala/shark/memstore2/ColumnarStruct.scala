@@ -28,7 +28,7 @@ import shark.memstore2.column.ColumnIterator
  */
 class ColumnarStruct(columnIterators: Array[ColumnIterator]) {
 
-  def getField(id: Int): Object = columnIterators(id).current
+  def getField(columnId: Int): Object = columnIterators(columnId).current
 
   def getFieldsAsList(): JList[Object] = {
     val list = new JArrayList[Object](columnIterators.length)
