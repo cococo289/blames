@@ -19,6 +19,8 @@ package shark.memstore2
 
 import java.nio.ByteBuffer
 
+import shark.memstore2.column.ColumnIterator
+
 
 /**
  * An iterator for a partition of data. Each element returns a ColumnarStruct
